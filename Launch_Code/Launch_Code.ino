@@ -105,6 +105,10 @@ void setup() {
   scd41.stopPeriodicMeasurement();
   scd41.reinit();
 
+  scd41.setAutomaticSelfCalibrationEnabled(false); // Turn off automatic self calibration
+
+  error = scd41.startPeriodicMeasurement();
+
   error = scd41.startPeriodicMeasurement();
   if (error != NO_ERROR) {
     Serial.println("ERROR,scd41_start_failed");
@@ -204,6 +208,9 @@ void loop() {
     }
   }
 }
+
+
+
 
 
 
